@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: pixel-siege
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false   # Neon/Supabase vb. Postgres baglanti adresini Render panelinden gir
